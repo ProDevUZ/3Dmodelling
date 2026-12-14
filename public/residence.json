@@ -1,0 +1,1205 @@
+{
+  "name": "Ayvon",
+  "type": "Residence",
+  "demo": true,
+  "initialFloor": 5,
+  "walkthrough": {
+    "unitId": 17,
+    "livingWidth": 4.8,
+    "hallWidth": 3.0,
+    "hallWest": 3.59,
+    "wall": 0.14,
+    "ceiling": 2.94,
+    "eye": 1.58,
+    "rail": 1.12
+  },
+  "floors": 8,
+  "floorHeight": 3.35,
+  "currency": "UZS",
+  "statuses": {
+    "free": "Bo‘sh",
+    "held": "Band",
+    "sold": "Sotilgan"
+  },
+  "priceRanges": [
+    {
+      "id": "low",
+      "label": "750 mln gacha",
+      "max": 750000000
+    },
+    {
+      "id": "mid",
+      "label": "750 mln – 1 mlrd",
+      "min": 750000000,
+      "max": 1000000000
+    },
+    {
+      "id": "high",
+      "label": "1 mlrd dan",
+      "min": 1000000000
+    }
+  ],
+  "plans": {
+    "A": {
+      "rooms": 2,
+      "area": 64.8,
+      "spaces": [
+        {
+          "name": "Mehmonxona",
+          "area": 21.6,
+          "rect": [
+            7,
+            33,
+            101,
+            87
+          ]
+        },
+        {
+          "name": "Yotoqxona",
+          "area": 15.8,
+          "rect": [
+            111,
+            33,
+            95,
+            87
+          ]
+        },
+        {
+          "name": "Oshxona",
+          "area": 12.4,
+          "rect": [
+            7,
+            122,
+            72,
+            54
+          ]
+        },
+        {
+          "name": "Dahliz",
+          "area": 7.2,
+          "rect": [
+            81,
+            122,
+            69,
+            54
+          ]
+        },
+        {
+          "name": "Hammom",
+          "area": 4.6,
+          "rect": [
+            153,
+            122,
+            53,
+            54
+          ]
+        },
+        {
+          "name": "Balkon",
+          "area": 3.2,
+          "rect": [
+            7,
+            7,
+            101,
+            24
+          ]
+        }
+      ],
+      "drawing": {
+        "size": [
+          214,
+          184
+        ],
+        "outline": "M6 6H110V32H208V178H6Z",
+        "partitions": "M6 32H110V121M6 121H208M80 121V178M152 121V178",
+        "doors": [
+          [
+            79,
+            32,
+            180
+          ],
+          [
+            82,
+            121,
+            0
+          ],
+          [
+            120,
+            121,
+            0
+          ],
+          [
+            80,
+            144,
+            90
+          ],
+          [
+            152,
+            146,
+            90
+          ],
+          [
+            101,
+            178,
+            0
+          ]
+        ],
+        "windows": [
+          [
+            14,
+            6,
+            79,
+            0
+          ],
+          [
+            6,
+            56,
+            42,
+            90
+          ],
+          [
+            15,
+            32,
+            34,
+            0
+          ],
+          [
+            128,
+            32,
+            53,
+            0
+          ],
+          [
+            208,
+            47,
+            42,
+            90
+          ],
+          [
+            6,
+            135,
+            32,
+            90
+          ]
+        ]
+      }
+    },
+    "B": {
+      "rooms": 1,
+      "area": 46.2,
+      "spaces": [
+        {
+          "name": "Mehmonxona",
+          "area": 19.8,
+          "rect": [
+            7,
+            7,
+            81,
+            84
+          ]
+        },
+        {
+          "name": "Oshxona",
+          "area": 12.0,
+          "rect": [
+            91,
+            7,
+            74,
+            79
+          ]
+        },
+        {
+          "name": "Dahliz",
+          "area": 6.8,
+          "rect": [
+            64,
+            93,
+            100,
+            47
+          ]
+        },
+        {
+          "name": "Hammom",
+          "area": 4.4,
+          "rect": [
+            7,
+            93,
+            55,
+            47
+          ]
+        },
+        {
+          "name": "Balkon",
+          "area": 3.2,
+          "rect": [
+            7,
+            143,
+            81,
+            25
+          ]
+        }
+      ],
+      "drawing": {
+        "size": [
+          173,
+          176
+        ],
+        "outline": "M6 6H167V142H90V170H6Z",
+        "partitions": "M90 6V92M6 92H167M63 92V142M6 142H90",
+        "doors": [
+          [
+            64,
+            92,
+            0
+          ],
+          [
+            104,
+            92,
+            0
+          ],
+          [
+            126,
+            142,
+            0
+          ],
+          [
+            63,
+            113,
+            90
+          ],
+          [
+            87,
+            142,
+            180
+          ]
+        ],
+        "windows": [
+          [
+            6,
+            32,
+            46,
+            90
+          ],
+          [
+            16,
+            6,
+            57,
+            0
+          ],
+          [
+            105,
+            6,
+            42,
+            0
+          ],
+          [
+            167,
+            27,
+            38,
+            90
+          ],
+          [
+            20,
+            170,
+            58,
+            0
+          ]
+        ]
+      }
+    },
+    "C": {
+      "rooms": 3,
+      "area": 86.4,
+      "spaces": [
+        {
+          "name": "Mehmonxona",
+          "area": 23.4,
+          "rect": [
+            7,
+            7,
+            76,
+            82
+          ]
+        },
+        {
+          "name": "Yotoqxona",
+          "area": 16,
+          "rect": [
+            86,
+            7,
+            73,
+            82
+          ]
+        },
+        {
+          "name": "Bolalar xonasi",
+          "area": 13.4,
+          "rect": [
+            162,
+            7,
+            74,
+            82
+          ]
+        },
+        {
+          "name": "Oshxona",
+          "area": 13.2,
+          "rect": [
+            7,
+            92,
+            68,
+            60
+          ]
+        },
+        {
+          "name": "Dahliz",
+          "area": 10.4,
+          "rect": [
+            77,
+            92,
+            73,
+            60
+          ]
+        },
+        {
+          "name": "Hammom",
+          "area": 6.4,
+          "rect": [
+            153,
+            92,
+            83,
+            60
+          ]
+        },
+        {
+          "name": "Balkon",
+          "area": 3.6,
+          "rect": [
+            7,
+            155,
+            67,
+            25
+          ]
+        }
+      ],
+      "drawing": {
+        "size": [
+          244,
+          188
+        ],
+        "outline": "M6 6H238V154H76V182H6Z",
+        "partitions": "M85 6V91M161 6V91M6 91H238M76 91V182M152 91V154M6 154H76",
+        "doors": [
+          [
+            57,
+            91,
+            0
+          ],
+          [
+            104,
+            91,
+            0
+          ],
+          [
+            165,
+            91,
+            0
+          ],
+          [
+            76,
+            114,
+            90
+          ],
+          [
+            152,
+            115,
+            90
+          ],
+          [
+            106,
+            154,
+            0
+          ],
+          [
+            49,
+            154,
+            180
+          ]
+        ],
+        "windows": [
+          [
+            6,
+            25,
+            42,
+            90
+          ],
+          [
+            18,
+            6,
+            54,
+            0
+          ],
+          [
+            96,
+            6,
+            40,
+            0
+          ],
+          [
+            173,
+            6,
+            52,
+            0
+          ],
+          [
+            238,
+            105,
+            28,
+            90
+          ],
+          [
+            6,
+            100,
+            28,
+            90
+          ],
+          [
+            14,
+            182,
+            55,
+            0
+          ]
+        ]
+      }
+    },
+    "D": {
+      "rooms": 2,
+      "area": 68.5,
+      "spaces": [
+        {
+          "name": "Mehmonxona",
+          "area": 22.4,
+          "rect": [
+            38,
+            7,
+            71,
+            107
+          ]
+        },
+        {
+          "name": "Yotoqxona",
+          "area": 16.8,
+          "rect": [
+            112,
+            7,
+            87,
+            92
+          ]
+        },
+        {
+          "name": "Oshxona",
+          "area": 13.6,
+          "rect": [
+            138,
+            102,
+            61,
+            72
+          ]
+        },
+        {
+          "name": "Dahliz",
+          "area": 7.5,
+          "rect": [
+            79,
+            117,
+            56,
+            57
+          ]
+        },
+        {
+          "name": "Hammom",
+          "area": 4.8,
+          "rect": [
+            38,
+            117,
+            38,
+            57
+          ]
+        },
+        {
+          "name": "Balkon",
+          "area": 3.4,
+          "rect": [
+            7,
+            7,
+            28,
+            107
+          ]
+        }
+      ],
+      "drawing": {
+        "size": [
+          207,
+          182
+        ],
+        "outline": "M6 6H201V176H37V116H6Z",
+        "partitions": "M37 6V116H111V6M111 101H201M137 101V176M78 116V176",
+        "doors": [
+          [
+            37,
+            97,
+            270
+          ],
+          [
+            116,
+            101,
+            0
+          ],
+          [
+            85,
+            116,
+            0
+          ],
+          [
+            137,
+            157,
+            270
+          ],
+          [
+            78,
+            160,
+            270
+          ],
+          [
+            94,
+            176,
+            0
+          ]
+        ],
+        "windows": [
+          [
+            6,
+            24,
+            70,
+            90
+          ],
+          [
+            37,
+            15,
+            42,
+            90
+          ],
+          [
+            48,
+            6,
+            52,
+            0
+          ],
+          [
+            127,
+            6,
+            56,
+            0
+          ],
+          [
+            201,
+            27,
+            40,
+            90
+          ],
+          [
+            201,
+            116,
+            37,
+            90
+          ],
+          [
+            149,
+            176,
+            36,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "apartments": [
+    {
+      "number": 1,
+      "plan": "A",
+      "price": 842400000,
+      "status": "sold",
+      "unitId": 1,
+      "floorId": 1,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 2,
+      "plan": "B",
+      "price": 600600000,
+      "status": "sold",
+      "unitId": 2,
+      "floorId": 1,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 3,
+      "plan": "C",
+      "price": 1123200000,
+      "status": "free",
+      "unitId": 3,
+      "floorId": 1,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 4,
+      "plan": "D",
+      "price": 890500000,
+      "status": "held",
+      "unitId": 4,
+      "floorId": 1,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 5,
+      "plan": "A",
+      "price": 858600000,
+      "status": "held",
+      "unitId": 5,
+      "floorId": 2,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 6,
+      "plan": "B",
+      "price": 612150000,
+      "status": "sold",
+      "unitId": 6,
+      "floorId": 2,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 7,
+      "plan": "C",
+      "price": 1144800000,
+      "status": "free",
+      "unitId": 7,
+      "floorId": 2,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 8,
+      "plan": "D",
+      "price": 907625000,
+      "status": "free",
+      "unitId": 8,
+      "floorId": 2,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 9,
+      "plan": "A",
+      "price": 874800000,
+      "status": "free",
+      "unitId": 9,
+      "floorId": 3,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 10,
+      "plan": "B",
+      "price": 623700000,
+      "status": "sold",
+      "unitId": 10,
+      "floorId": 3,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 11,
+      "plan": "C",
+      "price": 1166400000,
+      "status": "held",
+      "unitId": 11,
+      "floorId": 3,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 12,
+      "plan": "D",
+      "price": 924750000,
+      "status": "free",
+      "unitId": 12,
+      "floorId": 3,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 13,
+      "plan": "A",
+      "price": 891000000,
+      "status": "free",
+      "unitId": 13,
+      "floorId": 4,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 14,
+      "plan": "B",
+      "price": 635250000,
+      "status": "held",
+      "unitId": 14,
+      "floorId": 4,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 15,
+      "plan": "C",
+      "price": 1188000000,
+      "status": "free",
+      "unitId": 15,
+      "floorId": 4,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 16,
+      "plan": "D",
+      "price": 941875000,
+      "status": "sold",
+      "unitId": 16,
+      "floorId": 4,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 17,
+      "plan": "A",
+      "price": 907200000,
+      "status": "free",
+      "unitId": 17,
+      "floorId": 5,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 18,
+      "plan": "B",
+      "price": 646800000,
+      "status": "held",
+      "unitId": 18,
+      "floorId": 5,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 19,
+      "plan": "C",
+      "price": 1209600000,
+      "status": "free",
+      "unitId": 19,
+      "floorId": 5,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 20,
+      "plan": "D",
+      "price": 959000000,
+      "status": "sold",
+      "unitId": 20,
+      "floorId": 5,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 21,
+      "plan": "A",
+      "price": 923400000,
+      "status": "held",
+      "unitId": 21,
+      "floorId": 6,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 22,
+      "plan": "B",
+      "price": 658350000,
+      "status": "free",
+      "unitId": 22,
+      "floorId": 6,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 23,
+      "plan": "C",
+      "price": 1231200000,
+      "status": "free",
+      "unitId": 23,
+      "floorId": 6,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 24,
+      "plan": "D",
+      "price": 976125000,
+      "status": "sold",
+      "unitId": 24,
+      "floorId": 6,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 25,
+      "plan": "A",
+      "price": 939600000,
+      "status": "free",
+      "unitId": 25,
+      "floorId": 7,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 26,
+      "plan": "B",
+      "price": 669900000,
+      "status": "sold",
+      "unitId": 26,
+      "floorId": 7,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 27,
+      "plan": "C",
+      "price": 1252800000,
+      "status": "free",
+      "unitId": 27,
+      "floorId": 7,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 28,
+      "plan": "D",
+      "price": 993250000,
+      "status": "free",
+      "unitId": 28,
+      "floorId": 7,
+      "entranceId": 2,
+      "slotId": "SE"
+    },
+    {
+      "number": 29,
+      "plan": "A",
+      "price": 955800000,
+      "status": "free",
+      "unitId": 29,
+      "floorId": 8,
+      "entranceId": 1,
+      "slotId": "NW"
+    },
+    {
+      "number": 30,
+      "plan": "B",
+      "price": 681450000,
+      "status": "held",
+      "unitId": 30,
+      "floorId": 8,
+      "entranceId": 2,
+      "slotId": "NE"
+    },
+    {
+      "number": 31,
+      "plan": "C",
+      "price": 1274400000,
+      "status": "free",
+      "unitId": 31,
+      "floorId": 8,
+      "entranceId": 1,
+      "slotId": "SW"
+    },
+    {
+      "number": 32,
+      "plan": "D",
+      "price": 1010375000,
+      "status": "free",
+      "unitId": 32,
+      "floorId": 8,
+      "entranceId": 2,
+      "slotId": "SE"
+    }
+  ],
+  "layout": {
+    "label": "Namuna",
+    "halfWidth": 11.6,
+    "halfDepth": 8.15,
+    "facades": {
+      "north": "Shimol",
+      "east": "Sharq",
+      "south": "Janub",
+      "west": "G‘arb"
+    },
+    "slots": {
+      "NW": {
+        "outline": [
+          [
+            -11.6,
+            -8.15
+          ],
+          [
+            1.56,
+            -8.15
+          ],
+          [
+            1.56,
+            -4.392953
+          ],
+          [
+            -4.4,
+            -4.392953
+          ],
+          [
+            -4.4,
+            -2.26
+          ],
+          [
+            -11.6,
+            -2.26
+          ]
+        ],
+        "door": [
+          -1.65,
+          -4.392953
+        ],
+        "label": [
+          -6.5,
+          -5.35
+        ]
+      },
+      "NE": {
+        "outline": [
+          [
+            1.56,
+            -8.15
+          ],
+          [
+            11.6,
+            -8.15
+          ],
+          [
+            11.6,
+            -1.78
+          ],
+          [
+            6.4,
+            -1.78
+          ],
+          [
+            6.4,
+            -5.448347
+          ],
+          [
+            1.56,
+            -5.448347
+          ]
+        ],
+        "door": [
+          2.7,
+          -5.448347
+        ],
+        "label": [
+          8.75,
+          -4.95
+        ]
+      },
+      "SW": {
+        "outline": [
+          [
+            -11.6,
+            -2.26
+          ],
+          [
+            -4.4,
+            -2.26
+          ],
+          [
+            -4.4,
+            4.119014
+          ],
+          [
+            -1.56,
+            4.119014
+          ],
+          [
+            -1.56,
+            8.15
+          ],
+          [
+            -11.6,
+            8.15
+          ]
+        ],
+        "door": [
+          -2.65,
+          4.119014
+        ],
+        "label": [
+          -7.8,
+          2.35
+        ]
+      },
+      "SE": {
+        "outline": [
+          [
+            6.4,
+            -1.78
+          ],
+          [
+            11.6,
+            -1.78
+          ],
+          [
+            11.6,
+            8.15
+          ],
+          [
+            1.56,
+            8.15
+          ],
+          [
+            1.56,
+            4.665702
+          ],
+          [
+            6.4,
+            4.665702
+          ]
+        ],
+        "door": [
+          2.75,
+          4.665702
+        ],
+        "label": [
+          8.8,
+          2.2
+        ]
+      }
+    },
+    "entrances": [
+      {
+        "entranceId": 1,
+        "portal": [
+          -1.56,
+          0
+        ],
+        "hall": [
+          [
+            0,
+            -4.392953
+          ],
+          [
+            0,
+            8.15
+          ],
+          [
+            -1.56,
+            8.15
+          ],
+          [
+            -1.56,
+            4.119014
+          ],
+          [
+            -4.4,
+            4.119014
+          ],
+          [
+            -4.4,
+            -4.392953
+          ]
+        ],
+        "lift": [
+          -4.25,
+          0.64,
+          2.14,
+          2.1
+        ],
+        "stairs": [
+          -4.25,
+          -3.35,
+          2.14,
+          3.81
+        ]
+      },
+      {
+        "entranceId": 2,
+        "portal": [
+          0,
+          1.56
+        ],
+        "hall": [
+          [
+            0,
+            -4.392953
+          ],
+          [
+            1.56,
+            -4.392953
+          ],
+          [
+            1.56,
+            -5.448347
+          ],
+          [
+            6.4,
+            -5.448347
+          ],
+          [
+            6.4,
+            4.665702
+          ],
+          [
+            1.56,
+            4.665702
+          ],
+          [
+            1.56,
+            8.15
+          ],
+          [
+            0,
+            8.15
+          ]
+        ],
+        "lift": [
+          3.82,
+          0.64,
+          2.36,
+          2.25
+        ],
+        "stairs": [
+          3.82,
+          -3.72,
+          2.36,
+          4.18
+        ]
+      }
+    ]
+  }
+}
