@@ -98,6 +98,41 @@ export function surfaces(mobile,software) {
       g.putImageData(im,0,0)
     }
     cache[name]=software?{pixels,size:N}:{canvas:tex,size:N}
+    if(name==='sky'||name==='windows'){
+      // Keep the same sky UVs and window positions in all three exposures.
+      const target=cache[name],day=g.getImageData(0,0,N,N)
+      let state=0
+      target.setTime=k=>{
+        if(k===state)return
+        state=k
+        g.putImageData(day,0,0)
+        if(k===0){if(software)target.pixels=day.data;return}
+        if(name==='sky'){
+          const grad=g.createLinearGradient(0,0,0,N)
+          const stops=k===1?['#3d526f','#937e93','#f19668','#ffdfae','#e59e79']:['#050c20','#122344','#203a65','#47527a','#3e445f']
+          ;[0,.6,.775,.857,1].forEach((y,i)=>grad.addColorStop(y,stops[i]))
+          rect(0,0,N,N,grad)
+          g.globalAlpha=k===1?.18:.045
+          g.drawImage(cloudMap(),0,N*.41,N,N*.45)
+          g.globalAlpha=1
+          const seed=random(718)
+          if(k===2)for(let i=0;i<260;i++)disk(seed()*N,seed()*N*.77,seed()*.92,'#e7edff99')
+        }else{
+          g.globalCompositeOperation='multiply'
+          rect(0,0,N,N,k===1?'#ffcca8':'#3c5177')
+          g.globalCompositeOperation='source-over'
+          const seed=random(11)
+          for(let j=0;j<4;j++)for(let l=0;l<4;l++){
+            const x=l*128,y=j*128,r=seed()
+            if(r>(k===1?.19:.51))continue
+            rect(x+22,y+31,85,80,r<.14?'#ffe5ab':'#eeab6e')
+            rect(x+22,y+31,11+45*r,80,'#955e4377')
+            rect(x+61,y+31,4,80,'#393849')
+          }
+        }
+        if(software)target.pixels=g.getImageData(0,0,N,N).data
+      }
+    }
     return cache[name]
   }
 }

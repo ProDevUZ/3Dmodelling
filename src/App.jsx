@@ -1,5 +1,5 @@
 import React,{lazy,Suspense,useEffect,useRef,useState} from 'react'
-import {Box,Building2,Scan,Banknote,ChevronDown,ChevronRight,DoorOpen,Layers,Maximize,Minimize,Minus,Plus,RotateCcw,Pause,X,SlidersHorizontal} from 'lucide-react'
+import {Box,Armchair,Building2,Scan,Banknote,ChevronDown,ChevronRight,DoorOpen,Layers,Maximize,Minimize,Minus,Plus,RotateCcw,Pause,X,SlidersHorizontal} from 'lucide-react'
 import Plan from './Plan'
 import {areaText,findUnits,formatPrice,routeUnit,unitHref,selectionFromQuery} from './inventory'
 
@@ -70,6 +70,8 @@ function Viewer({data,api,state,dispatch,expanded,setExpanded}){
       <button type="button" className={'drone'+(flying?' active':'')} aria-pressed={flying} onClick={()=>api.current.toggleFlight()}>
         {flying?<Pause size={19} fill="currentColor"/>:<Drone/>}{flying?'To‘xtatish':'Dron parvozi'}
       </button>
+      {!expanded&&!unit&&(!entrance||data.apartments.find(f=>f.unitId===data.walkthrough?.unitId)?.entranceId===entrance)&&
+        <a className="studioShortcut" href={unitHref(data.walkthrough.unitId)+(entrance?'?podyezd='+entrance:'')}><Armchair size={18}/>№{data.walkthrough.unitId} · Interyer</a>}
       <div className="navigation">
         <div className="zoom">
           <IconButton label="Yaqinlashtirish" onClick={()=>api.current.zoom(1.18)}><Plus/></IconButton>

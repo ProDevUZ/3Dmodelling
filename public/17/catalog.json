@@ -1,0 +1,22 @@
+{
+  "files": [
+    "studio-0.glb.gz",
+    "studio-1.glb.gz",
+    "studio-2.glb.gz",
+    "studio-3.glb.gz"
+  ],
+  "unitId": 17,
+  "vertices": 96908,
+  "triangles": 151633,
+  "textures": [
+    "atlas",
+    "boucle",
+    "chimgan",
+    "flax",
+    "parquet",
+    "plaster",
+    "stone",
+    "suzani",
+    "timber"
+  ]
+}

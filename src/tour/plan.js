@@ -41,7 +41,7 @@ export function tourPlan(data) {
   add(5.56,Z-.32,6.38,Z,'Javon')
   const points={
     entrance:{x:(L+R)/2,z:Z-.72,yaw:0,pitch:-.07},
-    lounge:{x:3.95,z:4.27,yaw:-.541,pitch:-.142},
+    lounge:{x:3.95,z:4.27,yaw:-.67,pitch:-.175},
     balcony:{x:2.96,z:stop+B*.5,yaw:-.80,pitch:-.251}
   }
   return {...t,W,D,H,T,B,Z,x1,x2,A,E,L,R,NW,SW,stop,poles,level,blocks,points,

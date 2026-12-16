@@ -1,8 +1,9 @@
 import React,{useMemo,useRef,useState} from 'react'
-import {ArrowLeft,Box,Footprints,Layers,RotateCcw,RotateCw} from 'lucide-react'
+import {ArrowLeft,Box,Armchair,ArrowUpRight,Compass,Footprints,Layers,RotateCcw,RotateCw} from 'lucide-react'
 import {areaText,formatPrice,buildingHref} from './inventory'
 import {positionName} from './facades.js'
 import Plan from './Plan'
+import './atelier.css'
 
 const roomColors=['#ded0bd','#e6d6bd','#d7c5ad','#c9d7d5','#d4cbbe','#bfd2c1']
 const initial=.49
@@ -52,11 +53,11 @@ function Scene({label,span,boxes,children,floorMode=false}){
 export function UnitPage({data,flat}){
   const search=new URLSearchParams(location.search)
   const plan=data.plans[flat.plan]
-  const [mode,setMode]=useState(new URLSearchParams(location.search).has('lite')?'2d':'3d')
+  const sample=flat.unitId===data.walkthrough?.unitId
+  const [mode,setMode]=useState(search.has('lite')?'2d':sample?'intro':'3d')
   const [tour,setTour]=useState(null)
   const [busy,setBusy]=useState(false)
   const [fallback,setFallback]=useState('')
-  const sample=flat.unitId===data.walkthrough?.unitId
   const back=buildingHref(flat,Number(search.get('podyezd')),search.has('lite'))
   const refs=useRef(null)
   function showPlan(message=''){
@@ -84,7 +85,7 @@ export function UnitPage({data,flat}){
     }finally{setBusy(false)}
   }
   const boxes=useMemo(()=>{
-    if(mode==='2d')return []
+    if(mode!=='3d')return []
     const [w,d]=plan.drawing.size, cx=w/2, cz=d/2
     const base=[shape(-cx-5,-7,-cz-5,w+10,d+10,6,'#ddd4c7','#b1a090','#c2b09d',0)]
     plan.spaces.forEach(({name,rect:[a,b,rw,rd]},i)=>{
@@ -100,19 +101,45 @@ export function UnitPage({data,flat}){
     return base
   },[plan,mode])
   if(tour)return <tour.Page data={data} flat={flat} back={back} surface={tour} close={showPlan}/>
+  const model=mode==='3d'?<Scene boxes={boxes} span={Math.max(...plan.drawing.size)*1.38} label={'Xonadon №'+flat.number+' 3D modeli'}>{project=>
+        plan.spaces.map(({name,rect:[x,z,w,d]},i)=>{const p=project([x+w/2-plan.drawing.size[0]/2,17,z+d/2-plan.drawing.size[1]/2]);return <g key={name} aria-hidden="true"><circle cx={p[0]} cy={p[1]} r="10" fill="#173a30"/><text x={p[0]} y={p[1]+4} textAnchor="middle" fill="white" fontSize="11">{i+1}</text></g>})}
+      </Scene>:<div className="unitPlan"><Plan plan={plan} large/></div>
+  if(sample)return <main className={'atelier '+mode}>
+    <header className="atelierHead">
+      <a href={back}><ArrowLeft size={18}/>Binoda ko‘rish</a>
+      <strong><img src="/ayvon.svg" alt=""/>{data.name} <span>{data.type}</span></strong>
+      <span>Namuna</span>
+    </header>
+    <section className="showroom" aria-label="Xonadon ko‘rinishi">
+      <nav className="views" aria-label="Ko‘rinishni tanlang">
+        {[['intro','Interyer',Armchair],['3d','3D model',Box],['2d','2D plan',Layers]].map(([key,title,Icon])=>
+          <button key={key} aria-pressed={mode===key} onClick={()=>setMode(key)}><Icon size={16}/>{title}</button>)}
+      </nav>
+      {mode==='intro'?<>
+        <img className="cover" src="/17/salon.webp" fetchPriority="high" alt="Mehmonxona. Yong‘oq yog‘ochi, ipak chiroqlar va atlas yostiqlar."/>
+        <div className="coverCaption"><span>{String(flat.number).padStart(2,'0')}   /   {flat.plan}</span><i/> Mehmonxona</div>
+      </>:model}
+    </section>
+    <section className="folio" aria-label="Xonadon ma’lumotlari">
+      <div className="folioMeta"><span>{flat.floorId}-qavat   /   {flat.entranceId}-podyezd</span><span className={'status '+flat.status}>{data.statuses[flat.status]}</span></div>
+      <h1>Xonadon <em>№{flat.number}</em></h1>
+      <div className="attributes"><span>{plan.rooms} xona</span><span>{areaText(plan.area)}</span><span><Compass size={16}/>{positionName(data.layout,flat)}</span></div>
+      <div className="quote">{formatPrice(flat.price)} <small>{data.currency}</small></div>
+      {fallback&&<p className="notice" role="status">{fallback}</p>}
+      <button ref={refs} className="enterTour" disabled={busy} onClick={()=>enter(!!fallback)}>
+        <Footprints size={20}/>{busy?'Yuklanmoqda…':fallback?'3D turga kirish (CPU)':'3D ichkariga kirish'} <ArrowUpRight size={21}/>
+      </button>
+      <div className="journey">Dahliz <i/> Mehmonxona <i/> Balkon</div>
+      <h2>Xonalar maydoni</h2>
+      <ol>{plan.spaces.map(r=><li key={r.name}><span>{r.name}</span><b>{areaText(r.area)}</b></li>)}</ol>
+      <p className="footnote">Interyer, manzara va narxlar namunaviy.</p>
+    </section>
+  </main>
   return <main className="unitPage">
     <header className="unitHeader"><a href={back}><ArrowLeft size={18}/> Binoda ko‘rish</a><strong>AYVON RESIDENCE</strong><span className="demo">Namuna</span></header>
     <section className="unitVisual"><div className="unitTitle"><p>{flat.floorId}-qavat · {flat.entranceId}-podyezd · {positionName(data.layout,flat)}</p><h1>Xonadon №{flat.number}</h1></div>
       <div className="viewSwitch"><button aria-pressed={mode==='3d'} onClick={()=>setMode('3d')}><Box size={16}/> 3D model</button><button aria-pressed={mode==='2d'} onClick={()=>setMode('2d')}><Layers size={16}/> 2D plan</button></div>
-      {sample&&<div className="tourStart">
-        {fallback&&<p role="status">{fallback}</p>}
-        <button ref={refs} className="enterTour" disabled={busy} onClick={()=>enter(!!fallback)}>
-          <Footprints size={19}/>{busy?'Yuklanmoqda…':fallback?'3D turga kirish (CPU)':'3D ichkariga kirish'}
-        </button>
-      </div>}
-      {mode==='3d'?<Scene boxes={boxes} span={Math.max(...plan.drawing.size)*1.38} label={'Xonadon №'+flat.number+' 3D modeli'}>{project=>
-        plan.spaces.map(({name,rect:[x,z,w,d]},i)=>{const p=project([x+w/2-plan.drawing.size[0]/2,17,z+d/2-plan.drawing.size[1]/2]);return <g key={name} aria-hidden="true"><circle cx={p[0]} cy={p[1]} r="10" fill="#173a30"/><text x={p[0]} y={p[1]+4} textAnchor="middle" fill="white" fontSize="11">{i+1}</text></g>})}
-      </Scene>:<div className="unitPlan"><Plan plan={plan} large/></div>}
+      {model}
     </section>
     <section className="unitInfo" aria-label="Xonadon ma’lumotlari">
       <div className="unitInfoHeading"><span>XONADON MA’LUMOTI</span><span className={'status '+flat.status}>{data.statuses[flat.status]}</span></div>

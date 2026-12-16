@@ -5,7 +5,7 @@ import {join,relative,sep,extname,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const root=fileURLToPath(new URL('./dist/',import.meta.url)),files=new Map()
-const mime={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.light':'application/octet-stream'}
+const mime={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.light':'application/octet-stream','.gz':'application/gzip','.webp':'image/webp','.jpg':'image/jpeg'}
 async function index(dir){
   for(const e of await readdir(dir,{withFileTypes:true})){
     const file=join(dir,e.name)

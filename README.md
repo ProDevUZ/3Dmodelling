@@ -40,7 +40,39 @@ Testlar poligonlar, eshiklar, maydonlar, narx chegaralari, filtrlar, yo‘nalish
 
 A planidagi 21,6 m² mehmonxona, 7,2 m² dahliz va 3,2 m² balkon maydonlari saqlangan. Eshik va derazalarning joylashuvi individual eskizdan olingan. Maydonlarni metrga o‘tkazish uchun taxmin qilingan xona enlari, balandlik, mebel va parda o‘lchamlari namunaviy. Yotoqxona, oshxona va hammomga kirish yopiq. Balkon 5-qavatning shimoliy tomonida. Ko‘cha yo‘nalishi va o‘simlik teksturalari avvalgi demo bilan umumiy. Qo‘shni binolar, mashinalar va ko‘kalamzorlar namuna.
 
-Bino sahifasida sayohat kodi yuklanmaydi. `src/tour/plan.js` JSON dagi chizma, maydonlar va o‘tish chegaralaridan foydalanadi. `src/tour/room.js` geometriyasi o‘zgarsa `node scripts/bake.mjs` bilan yorug‘lik faylini qayta yarating (g++ va OpenMP kerak). Tayyor faylni ishlatish uchun kompilyator talab qilinmaydi. `public/ayvon17.light` har bir uch uchun uchta rang koeffitsiyentini saqlaydi. Har bir kadrda kamera, geometriya proyeksiyasi va sirtlar brauzerda hisoblanadi.
+## Blender va Three.js
+
+№17 sahifasidagi muqova Blender Cycles’da hisoblangan. «3D ichkariga kirish» GLB geometriyasini yuklaydi. Har kadrda kamera, perspektiva, chuqurlik va ko‘rinadigan sirtlar qayta hisoblanadi. «Avtosayr» olti rakursni to‘siqlardan chetlab o‘tuvchi yo‘l bilan bog‘laydi. Harakatni istalgan payt qo‘lda davom ettirish mumkin. Harakatni kamaytirish yoqilganda avtosayr yashiriladi.
+
+«Kunduz», «Shom» va «Tun» bir xil modelga uch xil yorug‘lik beradi. Bular badiiy namuna. «Solishtirish» kamerani joriy rakursda to‘xtatib, ikkita kadrni shu yerda chizadi. Chegarani sursangiz, kunduz va tunni aynan bir nuqtada ko‘rasiz. «Sayrga qaytish» avvalgi yorug‘lik holatini tiklaydi. Kichik xarita faqat yurish mumkin bo‘lgan qismni ko‘rsatadi.
+
+- `src/tour/plan.js` va `public/residence.json` xonalar maydoni, eshik va deraza o‘rni, balkon, ko‘z balandligi va to‘siqlarni belgilaydi.
+- `studio/atelier.py` va `studio/street.py` Blender obyektlari, materiallar va namunaviy ko‘cha manzarasini quradi. Brauzerda ko‘cha uchun `src/tour/neighborhood.js` ishlaydi. Muqovadagi ko‘cha bilan interaktiv ko‘chada ayrim tafsilotlar farq qiladi.
+- `studio/radiance.cpp` Blender geometriyasida uch xil yoritishni nur kesishuvlari orqali hisoblaydi. `studio/export.py` natijani GLB ichida saqlaydi. Sayt `public/17/catalog.json` orqali to‘rt bo‘lakni va to‘qqizta teksturani ochadi. Alohida GLB faylida teksturalar ichiga joylangan. Boshqa 3D dasturda saytning maxsus yoritish almashinuvi ishlamaydi.
+- `src/tour/studio.js` koordinatalarni metrga o‘giradi. WebGL 2 va Canvas rejimlari bir xil geometriya, UV va rang ma’lumotlarini ishlatadi. CPU rejimida yaltiroqlik va tekstura filtrlash soddalashtirilgan.
+- Dastlabki kod modeli va uning yorug‘lik fayli solishtirish testlari uchun saqlangan. Oddiy foydalanishda ushbu fayl yuklanmaydi.
+
+### Modelni qayta yaratish
+
+Oddiy sayt uchun Blender yoki C++ kompilyatori kerak bo‘lmaydi. Quyidagi ixtiyoriy buyruqlar Linux’da Blender 4.3.2, Node 24, g++ va OpenMP bilan tekshirildi. Teksturalarni yangidan yaratish uchun Python, NumPy, SciPy va Pillow zarur. Birinchi buyruq mavjud teksturalarni yangilaydi. Ikkinchisi loyihadagi GLB bo‘laklarini almashtiradi.
+
+```sh
+python3 studio/materials.py
+SAVE=1 EXPORT=1 blender -b --factory-startup -t 8 --python-exit-code 1 --python studio/show.py
+```
+
+Natija odatda `/tmp/atelier/Ayvon-17.blend` va `/tmp/atelier/Ayvon-17.glb` manziliga yoziladi. Boshqa joy uchun `STUDIO_TEMP` ni belgilang. Muqovani alohida hisoblash mumkin.
+
+```sh
+SHOT=daylight WIDTH=1600 SAMPLES=384 blender -b --factory-startup -t 8 --python-exit-code 1 --python studio/show.py
+convert /tmp/atelier/daylight.png -quality 83 public/17/salon.webp
+```
+
+Blenderda obyektlarni qo‘lda tahrirlash mumkin. Skriptni qayta ishga tushirish modelni koddagi ta’rifdan yaratadi. Qo‘lda kiritilgan o‘zgarishlarni alohida faylda saqlang. Mebel joyi o‘zgarsa, to‘siqlar va yorug‘likni ham yangilang.
+
+### Bitta faylli namoyish
+
+`node scripts/portable.mjs` buyrug‘i `dist/Ayvon-Studio.html` yaratadi. Faylni Chrome’da oching. Xonadonlar orasida yurish uchun bu nusxa manzilning `#` qismidan foydalanadi. HTML barcha modellarni ichiga oladi, shu sababli odatdagi veb-sayt uchun alohida yuklanadigan fayllardan iborat `npm run build` afzal.
 
 ## Lokal preview
 

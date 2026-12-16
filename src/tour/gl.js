@@ -20,14 +20,21 @@ export function gpu(canvas,gl,batches) {
       transparent:!!m.alpha,opacity:m.alpha??1,depthWrite:!m.alpha,vertexColors:true,
       alphaTest:m.cut?.45:0,fog:!m.sky}
     const mat=m.sky||m.cut?new MeshBasicMaterial(opts):new MeshStandardMaterial({
-      ...opts,roughness:m.rough??.76,metalness:m.metal??.014,
-      ...(t&&['weave','parquet','stone','oak','plaster','rug'].includes(m.map)?{bumpMap:textures.get(t),bumpScale:m.map==='weave'?.006:.0025}:{})
+      ...opts,roughness:m.rough??.76,metalness:(m.metal??.014)*.49,
+      ...(t&&['boucle','flax','timber','atlas','parquet','stone','plaster','suzani'].includes(m.map)?{bumpMap:textures.get(t),bumpScale:m.map==='boucle'?.003:.0016}:{})
     })
     const mesh=new Mesh(geo,mat)
     mesh.matrixAutoUpdate=false;mesh.renderOrder=m.map==='shade'?1:m.alpha?2:0
     scene.add(mesh)
   }
   return {
+    refresh(tint,k){
+      scene.fog.color.setRGB(...tint.map(x=>x/255),SRGBColorSpace)
+      scene.background.copy(scene.fog.color)
+      sun.intensity=[.275,.22,.08][k]
+      sun.color.set(['#fff0dd','#ffb377','#ffd0aa'][k])
+      for(const [map,texture] of textures)if(map.setTime)texture.needsUpdate=true
+    },
     render(camera,w,h){
       if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false)
       renderer.render(scene,camera)

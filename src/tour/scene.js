@@ -1,7 +1,7 @@
 import {BufferGeometry,BufferAttribute,Color} from 'three'
 import {surfaces} from './maps.js'
 import {neighborhood} from './neighborhood.js'
-import {room} from './room.js'
+import {studio,lighting} from './studio.js'
 
 const exposed=a=>a<.815?a:.815+.185*(1-Math.exp(-5.405*(a-.815)))
 
@@ -57,11 +57,9 @@ export function mergeParts(parts,cache,maps){
   })
 }
 export async function createScene(plan,data,mobile,signal,software){
-  const req=await fetch('/ayvon17.light',{signal})
-  if(!req.ok)throw Error('Yorug‘lik fayli topilmadi')
-  const cache=new Uint8Array(await req.arrayBuffer())
-  const maps=surfaces(mobile,software)
-  const batches=mergeParts(room(plan),cache,maps)
-  batches.push(...mergeParts(neighborhood(plan,data),null,maps))
+  const batches=await studio(plan.unitId,mobile,software,signal)
+  signal.throwIfAborted()
+  batches.push(...mergeParts(neighborhood(plan,data),null,surfaces(mobile,software)))
+  lighting(batches,0)
   return batches.sort((a,b)=>Number(!!a.spec.alpha)-Number(!!b.spec.alpha))
 }

@@ -7,18 +7,23 @@ export function software(canvas,batches) {
   const ctx=canvas.getContext('2d',{alpha:false})
   if(!ctx)throw Error('Canvas mavjud emas')
   let w,h,buf,pix,depth,fx,fy
-  for(const b of batches){
-    const {position:p,uv,color:c}=b.geo.attributes
-    b.v=new Float32Array((p.count+3)*10)
-    for(let i=0;i<p.count;i++){
-      const j=i*10
-      b.v[j+3]=uv.getX(i)
-      b.v[j+4]=uv.getY(i)
-      b.v[j+5]=srgb(c.getX(i))
-      b.v[j+6]=srgb(c.getY(i))
-      b.v[j+7]=srgb(c.getZ(i))
+  let fog=[212,223,234]
+  function refresh(tint){
+    fog=tint
+    for(const b of batches){
+      const {position:p,uv,color:c}=b.geo.attributes
+      b.v??=new Float32Array((p.count+3)*10)
+      for(let i=0;i<p.count;i++){
+        const j=i*10
+        b.v[j+3]=uv.getX(i)
+        b.v[j+4]=uv.getY(i)
+        b.v[j+5]=srgb(c.getX(i))
+        b.v[j+6]=srgb(c.getY(i))
+        b.v[j+7]=srgb(c.getZ(i))
+      }
     }
   }
+  refresh(fog)
   // Positions in v are camera x, y, forward depth, paired UVs,
   // RGB irradiance, followed by projected pixel positions.
   let v,tex,size,alpha,cut,two,sky
@@ -52,7 +57,7 @@ export function software(canvas,batches) {
         for(let i=0;i<3;i++){
           let col=(v[a+5+i]*A+v[b+5+i]*B+v[c+5+i]*C)*z
           if(tex)col*=tex[k+i]/255
-          col+=((210+10*i)-col)*haze
+          col+=(fog[i]-col)*haze
           pix[at+i]=alpha?pix[at+i]+(col-pix[at+i])*o:col
         }
       }
@@ -82,7 +87,7 @@ export function software(canvas,batches) {
     }
     const m=camera.matrixWorldInverse.elements
     fx=camera.projectionMatrix.elements[0]*w*.5;fy=camera.projectionMatrix.elements[5]*h*.5
-    new Uint32Array(pix.buffer).fill(0xfff5e9dc);depth.fill(0)
+    new Uint32Array(pix.buffer).fill(0xff000000|fog[2]<<16|fog[1]<<8|fog[0]);depth.fill(0)
     for(const b of batches){
       v=b.v
       const {position,normal,color}=b.geo.attributes
@@ -114,5 +119,5 @@ export function software(canvas,batches) {
     }
     ctx.putImageData(buf,0,0)
   }
-  return {render,dispose(){}}
+  return {render,refresh,dispose(){}}
 }

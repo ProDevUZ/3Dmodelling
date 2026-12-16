@@ -390,3 +390,7 @@ a:focus-visible{outline:2px solid #317c68;outline-offset:3px}
 .enterTour:hover{background:#0c4032}
 .enterTour:focus-visible{outline:3px solid #c39d67}
 @media(max-width:850px){.tourStart,.enterTour{width:100%}.tourStart{padding-top:10px}}
+.studioShortcut{position:absolute;left:calc(var(--edge) + 188px);bottom:var(--edge);min-height:50px;border-radius:26px;display:inline-flex;align-items:center;gap:9px;padding:0 19px;background:#fffaf1;color:#294b40;text-decoration:none;font-weight:750;font-size:14px;box-shadow:0 3px 16px #10213720}
+.studioShortcut:hover{background:#fff}
+@media(max-width:850px){.studioShortcut{left:calc(var(--edge) + 151px);font-size:12px;gap:5px;padding:0 12px;min-height:42px}}
+@media(max-width:360px){.studioShortcut svg{display:none}.studioShortcut{padding:0 7px;font-size:11px}}
